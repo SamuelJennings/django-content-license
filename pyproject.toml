@@ -31,7 +31,7 @@ Homepage = "https://github.com/SamuelJennings/django-content-license"
 dev = ["mvp-shared[dev,test]; python_version >= '3.12'"]
 
 [tool.uv.sources]
-mvp-shared = { git = "https://github.com/django-mvp/shared.git", tag = "v0.6.0" }
+mvp-shared = { git = "https://github.com/django-mvp/shared.git", tag = "v0.7.0" }
 
 [build-system]
 requires = ["hatchling"]

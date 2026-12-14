@@ -19,6 +19,7 @@
 
 ### Internal / tooling
 
+* Development uses mvp-shared 0.7.0.
 * The package is built with hatchling instead of poetry-core, and developed with uv instead
   of Poetry. The wheel contains the same files as before. The source distribution does too,
   plus the repository's `.gitignore`, which hatchling includes.
