@@ -13,12 +13,31 @@ on:
   # No paths filter on pull_request: these checks are ruleset-required, and a
   # path-filtered required check never reports on out-of-scope PRs, blocking merge.
   pull_request:
-    types: [opened, synchronize, reopened]
+    types: [opened, synchronize, reopened, ready_for_review]
   workflow_dispatch:
 
 jobs:
   call-tests:
-    uses: django-mvp/shared/.github/workflows/tests.yml@v0.6.0
+    uses: django-mvp/shared/.github/workflows/tests.yml@v0.8.0
     with:
       coverage-package: licensing
     secrets: inherit
+
+  # Opens one issue when the tests fail on main, and closes it when they pass again.
+  report-main:
+    needs: call-tests
+    if: ${{ always() && github.event_name == 'push' }}
+    permissions:
+      issues: write
+    uses: django-mvp/shared/.github/workflows/main-status.yml@v0.8.0
+    with:
+      result: ${{ needs.call-tests.result }}
+      ran: ${{ needs.call-tests.outputs.ran }}
+
+  # Resolves open pull requests whose only conflicts are in uv.lock.
+  fix-lockfiles:
+    if: ${{ github.event_name == 'push' }}
+    permissions:
+      contents: write
+      pull-requests: read
+    uses: django-mvp/shared/.github/workflows/fix-lockfile-conflicts.yml@v0.8.0
