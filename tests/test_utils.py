@@ -1,6 +1,7 @@
 """Tests for the utility functions in django-content-license."""
 
 import logging
+import re
 from unittest.mock import Mock, patch
 
 import pytest
@@ -16,6 +17,7 @@ from licensing.utils import (
     html_snippet,
     validate_license_field_name,
 )
+from tests.factories import LicenseFactory
 
 
 class MockCreator:
@@ -162,20 +164,59 @@ class TestGetLicenseCreator:
         assert result == creator_obj
 
 
-class TestHtmlSnippet:
-    @patch("licensing.utils.render_to_string")
-    def test_success(self, mock_render, license_obj):
-        mock_render.return_value = "<div>License snippet</div>"
+class Attributable:
+    """A licensed object or a creator: `url` adds `get_absolute_url`, as on a model."""
 
-        model_instance = MockModel()
+    def __init__(self, name, url=None, creators=None):
+        self.name = name
+        self.creators = creators
+        if url:
+            self.get_absolute_url = lambda: url
+
+    def __str__(self):
+        return self.name
+
+
+LICENSE_URL = "https://creativecommons.org/licenses/by/4.0/"
+
+
+class TestHtmlSnippet:
+    @pytest.mark.parametrize(
+        ("object_url", "creators_url", "has_creators"),
+        [
+            ("/object/1/", "/creator/1/", True),
+            ("/object/1/", None, True),
+            ("/object/1/", None, False),
+            (None, "/creator/1/", True),
+            (None, None, True),
+            (None, None, False),
+        ],
+    )
+    def test_renders_shipped_template(
+        self, cc_by_license, object_url, creators_url, has_creators
+    ):
+        creators = Attributable("Jane Doe", creators_url) if has_creators else None
+        model_instance = Attributable("My Article", object_url, creators)
+        model_instance.test_license = cc_by_license
+
+        result = html_snippet(model_instance, "test_license")
+
+        expected_hrefs = [url for url in (object_url, creators_url) if url]
+        assert re.findall(r'href="([^"]+)"', result) == [*expected_hrefs, LICENSE_URL]
+        assert "My Article" in result
+        assert cc_by_license.name in result
+        assert ("Jane Doe" in result) is has_creators
+
+    def test_escapes_names(self):
+        license_obj = LicenseFactory(name="<script>License</script>")
+        model_instance = Attributable("<b>Article</b>")
         model_instance.test_license = license_obj
 
         result = html_snippet(model_instance, "test_license")
 
-        mock_render.assert_called_once_with(
-            "licensing/snippet.html", {"object": model_instance, "license": license_obj}
-        )
-        assert "<div>License snippet</div>" in result
+        assert "&lt;script&gt;License&lt;/script&gt;" in result
+        assert "&lt;b&gt;Article&lt;/b&gt;" in result
+        assert "<script>" not in result
 
     def test_no_license(self):
         model_instance = MockModel()

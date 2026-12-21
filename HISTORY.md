@@ -10,6 +10,9 @@
 
 ### Fixed
 
+* `get_<field>_display()` renders the attribution again. The bundled
+  `licensing/snippet.html` had its template tags broken across lines, so it failed to compile
+  and the method returned an empty string for every object.
 * Migration `0002` copies URLs in the database being migrated. It used to read and write the
   default database, so `migrate --database=<alias>` failed once the default one was migrated.
 * Upgrading a database with more than one licence to 0.3.0 no longer fails on the unique
