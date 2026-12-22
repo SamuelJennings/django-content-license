@@ -34,7 +34,7 @@ in code, fixtures, or version control. Authentication, authorisation, cryptograp
 permission changes never take a shortened review path.
 
 ### Article VI — Documentation
-Public API changes ship their docs in the same PR: README + CHANGELOG updated. Docstrings,
+Public API changes ship their docs in the same PR: README updated and the change recorded in `changelog.d/`. Docstrings,
 component annotations and code comments follow
 [`docs/contributing/standards/code-documentation.md`](docs/contributing/standards/code-documentation.md). If the repo ships
 built docs, they must build clean. The README carries a one-line description kept identical to
@@ -116,7 +116,7 @@ between the caller and the work is not.
 The public API is the `License` model, `LicenseField`, the injected `get_<field>_display()`
 contract, the `licensing/snippet.html` template, and the documented helpers in
 `licensing.utils`. Breaking changes to any of these require a deprecation path (warn one
-minor release before removal) and a CHANGELOG entry. Semver applies (currently 0.x: minor =
+minor release before removal) and a `changelog.d/` entry. Semver applies (currently 0.x: minor =
 may break with notice).
 
 ### Article XII — Compatibility matrix
@@ -124,7 +124,7 @@ Supported Python/Django versions are whatever the CI matrix declares — the mat
 authoritative. Policy: track only actively-supported Django releases. Current
 matrix: **Django 5.2 LTS + 6.0 + 6.1**, Python **3.11–3.13** (package floor `>=3.11`; CI test
 matrix Python 3.12–3.13 per the shared workflow default). New code must pass the full matrix;
-dropping a version is a constitution-level change recorded in CHANGELOG.
+dropping a version is a constitution-level change recorded in `changelog.d/`.
 
 ### Article XIII — Attribution & data-safety contract
 Rendered attribution MUST escape all interpolated values (host title, creators, license
@@ -138,7 +138,7 @@ bundled `creativecommons.json.gz` fixture loadable.
 
 - Test coverage meets the floors in `docs/contributing/standards/testing.md`; `codecov.yml` is the
   reference.
-- Every public API change updates README + CHANGELOG in the same PR.
+- Every public API change updates the README and records a `changelog.d/` entry in the same PR.
 - Lint, type-check (`mypy licensing/`) and `deptry` pass. All three run as local pre-commit hooks
   and in CI.
 

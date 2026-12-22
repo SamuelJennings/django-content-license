@@ -98,3 +98,13 @@ Before you submit a pull request, check that it meets these guidelines:
 
 1. Pull requests that modify functionality should include tests and udpated documentation.
 2. Make sure that all tests pass for all supported Python versions.
+3. Record the change as a file in `changelog.d/`, and never edit `CHANGELOG.md` (see below).
+
+## Recording a change
+
+Each change adds one Markdown file to `changelog.d/`, so two pull requests never edit the same
+file. Run `uv run scriv create`, or add the file by hand as
+`changelog.d/<yyyymmdd>_<hhmmss>_<short-name>.md`. It holds one `### Added`, `### Changed`,
+`### Deprecated`, `### Removed`, `### Fixed` or `### Security` heading and a bullet that says what
+changed for the people who use the package. The release collects the files into a new version
+section of `CHANGELOG.md` and deletes them.

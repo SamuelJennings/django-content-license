@@ -416,7 +416,7 @@ This project is licensed under the MIT License - see the [LICENSE](https://githu
 
 ## Changelog
 
-See [HISTORY.md](https://github.com/SamuelJennings/django-content-license/blob/main/HISTORY.md) for a complete changelog.
+See [CHANGELOG.md](https://github.com/SamuelJennings/django-content-license/blob/main/CHANGELOG.md) for a complete changelog.
 
 ## Related Projects
 

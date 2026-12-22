@@ -49,7 +49,7 @@
 ## 📚 Documentation
 - [ ] Code changes are reflected in docstrings
 - [ ] README.md is updated if needed
-- [ ] CHANGELOG.md entry added (if significant change)
+- [ ] Change recorded as a file in `changelog.d/` (if significant change)
 
 ## 🔍 Review Notes
 <!-- Any specific areas you'd like reviewers to focus on -->
