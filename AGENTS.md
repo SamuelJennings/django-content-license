@@ -43,6 +43,13 @@ Required status checks (exact names): `call-build / Code Quality`, `call-build /
 `call-build / Build Package`, plus the test matrix `call-tests / Test Python <py>, Django <dj>`
 (Python 3.12–3.13 × Django 5.2/6.0/6.1).
 
+## Changelog
+
+- Record each change as a file in `changelog.d/`
+  (`changelog.d/<yyyymmdd>_<hhmmss>_<short-name>.md`, one `### Added|Changed|Deprecated|Removed|Fixed|Security`
+  heading, bullets that say what changed for the user). Never edit `CHANGELOG.md`: the release
+  collects the files into it. See `CONTRIBUTING.md`.
+
 ## Automated contributions
 
 - Commits and pull requests made by automation go out under the repository's bot identity, never
