@@ -508,7 +508,7 @@ dev = [
 requires-dist = [{ name = "django", specifier = ">=5.2" }]
 
 [package.metadata.requires-dev]
-dev = [{ name = "mvp-shared", extras = ["dev", "test"], marker = "python_full_version >= '3.12'", git = "https://github.com/django-mvp/shared.git?tag=v0.7.0" }]
+dev = [{ name = "mvp-shared", extras = ["dev", "test"], marker = "python_full_version >= '3.12'", git = "https://github.com/django-mvp/shared.git?tag=v0.8.0" }]
 
 [[package]]
 name = "django-debug-toolbar"
@@ -1099,8 +1099,8 @@ wheels = [
 
 [[package]]
 name = "mvp-shared"
-version = "0.7.0"
-source = { git = "https://github.com/django-mvp/shared.git?tag=v0.7.0#9b55ba4d6c387eece72d817381f6f561578f4c92" }
+version = "0.8.0"
+source = { git = "https://github.com/django-mvp/shared.git?tag=v0.8.0#212109a53f9cc55c6cfbb4c8ea07ece9b05fabe3" }
 
 [package.optional-dependencies]
 dev = [
