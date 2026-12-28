@@ -8,6 +8,21 @@ All notable changes to this project are recorded here. The format follows
 
 <!-- scriv-insert-here -->
 
+## [v0.4.1] - 2026-12-28
+
+### Changed
+
+- The changelog is now `CHANGELOG.md` (it was `HISTORY.md`). Each change is recorded as a
+  file in `changelog.d/`, and a release collects those files into the new version's section.
+
+- mvp-shared 0.8.0 is used for development tooling.
+
+### Fixed
+
+- `get_<field>_display()` renders the attribution again. The bundled
+  `licensing/snippet.html` had its template tags broken across lines, so it failed to compile
+  and the method returned an empty string for every object.
+
 ## [v0.4.0] - 2026-12-14
 
 ### Internal / tooling
